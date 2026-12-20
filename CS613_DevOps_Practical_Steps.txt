@@ -1,0 +1,536 @@
+CS-613-MJP: DEVOPS PRACTICAL STEPS Git • GitHub • Bitbucket • Jenkins •
+Docker • Maven
+
+Based on the practical slips in the uploaded CS-613-MJP PDF. Repeated
+tasks have been combined. Only the operations asked in the slips are
+included.
+
+============================================================ 1. GIT –
+REPOSITORY MANAGEMENT
+============================================================
+
+Aim: Create a project, initialize a Git repository, stage files, commit
+changes, check status and differences, and view commit history.
+
+1.  Create and open a project folder:
+
+mkdir MyProject cd MyProject
+
+2.  Create a project file:
+
+echo “Hello, this is my first project” > index.html
+
+3.  Initialize the Git repository:
+
+git init
+
+4.  Check repository status:
+
+git status
+
+5.  Add the file to the staging area:
+
+git add index.html
+
+To add all files:
+
+git add .
+
+6.  Commit the changes with a descriptive message:
+
+git commit -m “First commit”
+
+7.  Make a change to the file:
+
+echo “Welcome to my project” >> index.html
+
+8.  Display differences between the working directory and last commit:
+
+git diff
+
+9.  Display commit history:
+
+git log
+
+Short history:
+
+git log –oneline
+
+10. Stage and commit the updated file:
+
+git add . git commit -m “Updated project”
+
+Important Git commands: git init - Initialize repository git status -
+Check status git add . - Stage files git commit -m “message” - Commit
+changes git diff - Show differences git log - Show commit history git
+log –oneline - Show short commit history
+
+============================================================ 2. GITHUB –
+REPOSITORY, BRANCHING AND MERGING
+============================================================
+
+Aim: Create a project, push it to GitHub, create a branch, merge it into
+main, show commit history and pull changes.
+
+1.  Open https://github.com, sign in, click New repository, enter the
+    name MyProject, and create the repository.
+
+2.  Create a local project folder:
+
+mkdir MyProject cd MyProject
+
+3.  Create a project description file:
+
+echo “My first GitHub project” > project.md
+
+4.  Initialize Git, stage and commit:
+
+git init git add . git commit -m “Initial commit”
+
+5.  Set the branch name to main:
+
+git branch -M main
+
+6.  Connect the local project to the GitHub repository. Replace USERNAME
+    with your GitHub username:
+
+git remote add origin https://github.com/USERNAME/MyProject.git
+
+7.  Push the project to GitHub:
+
+git push -u origin main
+
+8.  Create and switch to a feature branch:
+
+git branch feature-branch git checkout feature-branch
+
+9.  Make a change and commit it:
+
+echo “New feature added” >> project.md git add . git commit -m “Added
+new feature”
+
+10. Push the feature branch:
+
+git push -u origin feature-branch
+
+11. Switch back to main and merge the feature branch:
+
+git checkout main git merge feature-branch
+
+12. Push the updated main branch:
+
+git push origin main
+
+13. Display chronological commit history:
+
+git log –oneline
+
+14. Pull the latest changes to the local machine:
+
+git pull origin main
+
+Note: The GitHub repository URL must be your own repository URL. GitHub
+may ask you to authenticate when pushing.
+
+============================================================ 3.
+BITBUCKET – REPOSITORY, BRANCHING AND PULL REQUEST
+============================================================
+
+Aim: Create a Bitbucket repository, clone it, create a branch, push
+changes, create a pull request, review and merge.
+
+1.  Open https://bitbucket.org, sign in, select Create repository, enter
+    a repository name (for example, MyProject), and create it.
+
+2.  Copy the repository clone URL and clone it locally:
+
+git clone https://USERNAME@bitbucket.org/USERNAME/myproject.git cd
+myproject
+
+3.  Create a file:
+
+echo “Hello Bitbucket” > example.txt
+
+4.  Stage and commit the file:
+
+git add . git commit -m “Added example file”
+
+5.  Create and switch to a development branch:
+
+git checkout -b development
+
+6.  Create another file:
+
+echo “New feature” > feature.txt
+
+7.  Stage and commit the changes:
+
+git add . git commit -m “Added new feature”
+
+8.  Push the development branch:
+
+git push -u origin development
+
+Create a Pull Request and merge:
+
+1.  Open the Bitbucket repository and select Pull requests.
+
+2.  Click Create pull request.
+
+3.  Select source branch development and destination branch main.
+
+4.  Create the pull request, assign a reviewer or review it yourself,
+    and add a comment if required.
+
+5.  Click Merge and confirm.
+
+6.  Pull the merged changes to the local machine:
+
+git checkout main git pull origin main
+
+10. View commit history:
+
+git log –oneline
+
+Bitbucket: Create and merge a branch using the website interface
+
+1.  Open the repository and select Branches → Create branch.
+2.  Enter branch name feature/update-readme and select main as the base
+    branch.
+3.  Create the branch, open it, edit README.md, and save/commit the
+    change.
+4.  Open Pull Requests and create a pull request from
+    feature/update-readme to main.
+5.  Review the change and merge the pull request.
+
+Bitbucket: Collaborator access control
+
+1.  Open the repository → Repository settings → User and group access.
+2.  Invite a collaborator with Read access.
+3.  Change the collaborator’s access to Write and confirm they can push.
+4.  Create a separate file documenting the access-control changes, then
+    stage, commit and push it:
+
+git add . git commit -m “Updated access control details” git push origin
+main
+
+============================================================ 4. JENKINS
+– CI/CD, WEBHOOK AND DEPLOYMENT
+============================================================
+
+Aim: Configure Jenkins with Git, trigger builds using a webhook, execute
+build steps and deploy a web project to a local HTTP server.
+
+A. Install and configure Jenkins
+
+1.  Download and install Jenkins from https://www.jenkins.io.
+2.  Start the Jenkins service and open http://localhost:8080 in a
+    browser.
+3.  Enter the initial administrator password, install suggested plugins,
+    and create the administrator account.
+4.  Open Manage Jenkins → Plugins and install the Git and Pipeline
+    plugins if they are not already installed.
+
+B. Create a project and push it to Git
+
+mkdir JenkinsProject cd JenkinsProject echo “
+Hello Jenkins
+” > index.html git init git add . git commit -m “Initial commit”
+
+Push this project to your GitHub repository using its remote URL:
+
+git branch -M main git remote add origin
+https://github.com/USERNAME/JenkinsProject.git git push -u origin main
+
+C. Create a Jenkins job and connect GitHub
+
+1.  On the Jenkins dashboard, click New Item.
+2.  Enter job name MyProject, select Freestyle Project, and click OK.
+3.  Under Source Code Management, select Git and enter the GitHub
+    repository URL.
+4.  Select the main branch.
+
+D. Configure build trigger and Execute Shell
+
+1.  Under Build Triggers, select GitHub hook trigger for GITScm polling.
+2.  Under Build Steps, click Add build step → Execute shell.
+3.  Enter the following commands and save:
+
+echo “Building project” ls echo “Build completed”
+
+E. Configure GitHub webhook
+
+1.  Open the GitHub repository → Settings → Webhooks → Add webhook.
+2.  Enter the Jenkins webhook address:
+
+http://YOUR-JENKINS-ADDRESS/github-webhook/
+
+3.  Select application/json as the content type.
+4.  Select Just the push event and click Add webhook.
+
+Note: GitHub must be able to reach the Jenkins webhook address.
+localhost is not reachable from GitHub’s servers; use an accessible
+Jenkins address for an actual webhook test.
+
+F. Build and check the job
+
+1.  Open the Jenkins job and click Build Now.
+2.  Open Build History, select the build number, and open Console Output
+    to check the result.
+
+G. Deploy to a local Nginx server
+
+sudo apt update sudo apt install nginx sudo systemctl start nginx sudo
+cp index.html /var/www/html/
+
+To deploy through Jenkins, add this command to the job’s Execute Shell
+build step:
+
+sudo cp index.html /var/www/html/ echo ‘Deployment completed’
+
+The Jenkins user must have permission to copy files into the Nginx web
+directory. Open http://localhost to check the page.
+
+============================================================ 5. DOCKER –
+CONTAINERIZATION AND DEPLOYMENT
+============================================================
+
+Aim: Install Docker, create a Hello World HTML page, write a Dockerfile
+using Nginx, build and tag an image, run a container on port 8080, then
+stop and remove it.
+
+1.  On Ubuntu, install Docker:
+
+sudo apt update sudo apt install docker.io
+
+2.  Start Docker and check its version:
+
+sudo systemctl start docker docker –version
+
+3.  Create and open a project folder:
+
+mkdir DockerProject cd DockerProject
+
+4.  Create the HTML page:
+
+nano index.html
+
+Enter the following HTML, then save the file:
+
+Hello World!
+My first Docker project
+5.  Create a file named Dockerfile:
+
+nano Dockerfile
+
+Enter the following instructions:
+
+FROM nginx:latest COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+
+6.  Build and tag the Docker image:
+
+sudo docker build -t myweb .
+
+7.  Check the created image:
+
+sudo docker images
+
+8.  Run the container, mapping host port 8080 to container port 80:
+
+sudo docker run -d -p 8080:80 –name mycontainer myweb
+
+9.  Check running containers:
+
+sudo docker ps
+
+10. Open the web page in a browser:
+
+http://localhost:8080
+
+11. Stop the container after testing:
+
+sudo docker stop mycontainer
+
+12. Remove the container:
+
+sudo docker rm mycontainer
+
+Important Docker commands: docker –version - Check Docker version docker
+images - List images docker build -t myweb . - Build and tag image
+docker run -d -p 8080:80 –name mycontainer myweb - Run container and map
+ports docker ps - List running containers docker stop mycontainer - Stop
+container docker rm mycontainer - Remove container
+
+============================================================ 6. MAVEN –
+JAVA PROJECT, POM, DEPENDENCIES AND BUILD
+============================================================
+
+Aim: Create a Java project using Maven, configure pom.xml, add a
+dependency, compile code, run tests and generate a JAR file.
+
+1.  Download and install Maven from https://maven.apache.org, extract it
+    and configure the Maven path in environment variables.
+
+2.  Check Maven installation:
+
+mvn -version
+
+3.  Generate a simple Maven Java project:
+
+mvn archetype:generate -DgroupId=com.example -DartifactId=MyProject
+-DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+
+4.  Open the project folder:
+
+cd MyProject
+
+5.  Project structure:
+
+MyProject/ pom.xml src/ main/java/ test/java/
+
+6.  Open pom.xml:
+
+nano pom.xml
+
+Use/check this basic Maven configuration with JUnit as a test
+dependency:
+
+4.0.0 com.example MyProject 1.0 junit junit 4.13.2 test
+
+7.  Open the Java source file:
+
+nano src/main/java/com/example/App.java
+
+Enter the following Java program:
+
+package com.example;
+
+public class App { public static void main(String[] args) {
+System.out.println(“Hello Maven!”); } }
+
+8.  Compile the code:
+
+mvn compile
+
+9.  Run the tests:
+
+mvn test
+
+10. Package the project and generate the JAR:
+
+mvn package
+
+11. The generated JAR is in the target folder. Run the example class
+    with:
+
+java -cp target/MyProject-1.0.jar com.example.App
+
+Expected output:
+
+Hello Maven!
+
+Important Maven commands: mvn -version - Check Maven version mvn
+compile - Compile Java code mvn test - Run tests mvn package - Package
+project / create JAR mvn clean - Remove previous build output mvn
+install - Install package in local Maven repository
+
+============================================================ 7. GITLAB –
+REPOSITORY, BRANCHING, MERGING AND PULLING
+============================================================
+
+Tasks covered in the practical slips: Create a project on GitLab, push a
+local project to the remote repository, create a new branch, merge it
+into main, display chronological commit history, and pull changes to the
+local machine.
+
+Step 1: Create a GitLab project
+
+1.  Open https://gitlab.com and sign in.
+2.  Click New project → Create blank project.
+3.  Enter project name: MyProject.
+4.  Create the project. Copy its HTTPS repository URL.
+
+Step 2: Create a local project and file
+
+mkdir MyProject cd MyProject echo “My first GitLab project” > project.md
+
+Step 3: Initialize Git, stage the file and commit
+
+git init git add . git commit -m “Initial commit”
+
+Step 4: Set the main branch and connect GitLab
+
+Replace USERNAME and PROJECT with your GitLab username and project name,
+or paste the exact HTTPS URL copied from GitLab.
+
+git branch -M main git remote add origin
+https://gitlab.com/USERNAME/PROJECT.git
+
+Step 5: Push the main branch to GitLab
+
+git push -u origin main
+
+Step 6: Create a new branch and switch to it
+
+git checkout -b feature-branch
+
+Step 7: Make a change, stage and commit it
+
+echo “New feature added” >> project.md git add . git commit -m “Added
+new feature”
+
+Step 8: Push the new branch to GitLab
+
+git push -u origin feature-branch
+
+Step 9: Merge the branch into main using GitLab interface (Merge
+Request)
+
+1.  Open the GitLab project.
+2.  Go to Merge requests → New merge request.
+3.  Select source branch feature-branch and target branch main.
+4.  Click Compare branches and continue.
+5.  Create the merge request, review it, and click Merge.
+
+Step 10: Pull the merged changes to your local machine
+
+git checkout main git pull origin main
+
+Step 11: Display chronological commit history
+
+git log –oneline
+
+Step 12: Check the remote and branch status (if required)
+
+git remote -v git branch
+
+Alternative: Merge locally using Git commands
+
+Use this method if the practical asks you to merge with Git commands
+instead of using a GitLab Merge Request.
+
+git checkout main git pull origin main git merge feature-branch git push
+origin main
+
+Important GitLab commands:
+
+git init - Initialize local repository git add . - Add files to staging
+area git commit -m “Initial commit” - Save changes in a commit git
+branch -M main - Rename current branch to main git remote add origin
+URL - Connect local repository to GitLab git push -u origin main - Push
+main branch git checkout -b feature-branch - Create and switch to a
+branch git push -u origin feature-branch - Push feature branch git merge
+feature-branch - Merge feature branch into current branch git pull
+origin main - Pull latest main branch changes git log –oneline - Display
+compact commit history
+
+Note: GitLab calls a pull request a Merge Request. Use the exact
+repository URL copied from your GitLab project. If the remote repository
+was initialized with a README, pull its main branch before pushing your
+separate local history, or create the GitLab project without
+initializing it.
+
+============================================================ END OF
+CS-613-MJP DEVOPS PRACTICAL STEPS
+============================================================
